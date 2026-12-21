@@ -4,11 +4,10 @@
 ## 1. Pourquoi cette architecture ?
 
 À l'origine, `App.tsx` contenait tout : données, chargement, calculs, affichage et routing.
-Chaque fichier a maintenant **une seule responsabilité**, ce qui rend le code plus lisible, plus facile à tester et à faire évoluer.
+Chaque fichier a maintenant une seule responsabilité, ce qui rend le code plus lisible, plus facile à tester et à faire évoluer.
 
 ## 2. Arborescence
 
-```
 src/
 ├── main.tsx                  Point d'entrée : affiche <App />
 ├── index.css                 Styles globaux (Tailwind, police)
@@ -28,7 +27,7 @@ src/
 └── pages/
     ├── Home.tsx              Dashboard (route `/`)
     └── CountryPage.tsx       Détail d'un pays (route `/country/:id`)
-```
+
 
 ## 3. Routes
 
@@ -37,10 +36,30 @@ src/
 | `/`            | `Home`        | Indicateurs globaux et camembert des médailles par pays |
 | `/country/:id` | `CountryPage` | Indicateurs du pays et courbe des médailles par édition |
 
-Si l'`id` ne correspond à aucun pays, la page affiche « Pays introuvable ».
 
+## 4. Les composants et leurs rôles
 
-## 4. Le hook `useData`
+J'ai séparé les fichiers en deux types : les « smart » et les « dumb ».
+
+- Les composants « smart » (les pages)
+
+Ils vont chercher les données avec le hook `useData` et les envoient aux autres composants.
+
+- `Home` : récupère les pays, calcule les chiffres et affiche les indicateurs et le camembert.
+- `CountryPage` : lit l'id dans l'adresse, trouve le pays et affiche ses indicateurs et sa courbe.
+
+### Les composants « dumb »
+
+Ils reçoivent des informations (les props) et ils les affichent. Ils ne vont jamais chercher de données eux-mêmes.
+
+- `Indicators` : affiche les cartes avec un titre et un chiffre.
+- `MedalsPieChart` : affiche le camembert.
+- `MedalsLineChart` : affiche la courbe.
+- `Loading` : affiche l'écran de chargement.
+
+## 5. Le hook `useData`
+
+Le hook est dans `hooks/useData.ts`. C'est lui qui s'occupe de récupérer les données.
 
 const { data, loading } = useData()
 
@@ -49,7 +68,9 @@ const { data, loading } = useData()
 
 Aujourd'hui, il lit `data/olympics.json` après un délai de 500 ms qui simule un appel réseau.
 
-## 5. Lancer le projet
+Toutes les pages passent par ce hook pour avoir les données. Aucune page ne lit le fichier JSON directement.
+
+## 6. Lancer le projet
 
 Il faut avoir Node.js 22 (ou plus) installé.
 
@@ -67,4 +88,10 @@ Autres commandes :
 
 - `npm run build` : construit le projet pour la production.
 - `npm run lint` : vérifie la qualité du code.
+
+## 7. Préparer la future connexion à l'API
+
+Pour l'instant les données viennent d'un fichier JSON. Plus tard, elles viendront d'une vraie API.
+
+Comme toutes les pages passent par `useData`, il suffira de modifier ce seul fichier pour appeler l'API. Les pages et les composants resteront les mêmes.
 
