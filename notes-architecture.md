@@ -47,6 +47,7 @@ src/
 │   └── stats.ts                   → calcul des totaux
 ├── components/
 │   ├── Indicator.tsx              → la carte « titre + chiffre »
+│   ├── Loading.tsx                → Écran de chargement
 │   ├── MedalsPieChart.tsx         → graphique de l'accueil
 │   └── MedalsLineChart.tsx        → graphique d'un pays
 └── pages/

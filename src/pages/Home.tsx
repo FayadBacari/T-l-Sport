@@ -1,16 +1,15 @@
 import type { FC } from 'react'
 import { Indicators } from '../components/Indicators'
+import { Loading } from '../components/Loading'
 import { MedalsPieChart } from '../components/MedalsPieChart'
-import { useOlympics } from '../hooks/useOlympics'
-import { getTotalMedals } from '../utils/stats'
-
-const totalGamesEditions = 5
+import { useData } from '../hooks/useData'
+import { getTotalEditions, getTotalMedals } from '../utils/stats'
 
 export const Home: FC = () => {
-  const { countries, loading } = useOlympics()
+  const { data: countries, loading } = useData()
 
   if (loading) {
-    return <div>Chargement...</div>
+    return <Loading />
   }
 
   const indicators = [
@@ -21,7 +20,7 @@ export const Home: FC = () => {
     },
     {
       title: 'Éditions des JO',
-      value: totalGamesEditions,
+      value: getTotalEditions(countries),
       valueClassName: 'text-green-400',
     },
   ]

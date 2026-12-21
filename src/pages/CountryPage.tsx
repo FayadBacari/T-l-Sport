@@ -1,16 +1,17 @@
 import type { FC } from 'react'
+import { useData } from '../hooks/useData'
 import { useParams } from 'react-router-dom'
+import { Loading } from '../components/Loading'
 import { Indicators } from '../components/Indicators'
 import { MedalsLineChart } from '../components/MedalsLineChart'
-import { useOlympics } from '../hooks/useOlympics'
 import { getTotalAthletes, getTotalMedals } from '../utils/stats'
 
 export const CountryPage: FC = () => {
   const { id } = useParams()
-  const { countries, loading } = useOlympics()
+  const { data: countries, loading } = useData()
 
   if (loading) {
-    return <div>Chargement...</div>
+    return <Loading />
   }
 
   const country = countries.find((c) => c.id === Number(id))
