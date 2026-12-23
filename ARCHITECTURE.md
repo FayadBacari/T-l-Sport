@@ -3,30 +3,29 @@
 
 ## 1. Pourquoi cette architecture ?
 
-À l'origine, `App.tsx` contenait tout : données, chargement, calculs, affichage et routing.
-Chaque fichier a maintenant une seule responsabilité, ce qui rend le code plus lisible, plus facile à tester et à faire évoluer.
+Le but de ma mission c'est de rendre ce projet plus maintenable et moin chaotique voici maintenant ce que je pense être la meilleur architecture pour ce genre de projet.
 
 ## 2. Arborescence
 
 src/
-├── main.tsx                  Point d'entrée : affiche <App />
-├── index.css                 Styles globaux (Tailwind, police)
+├── main.tsx                  Point d'entrée 
+├── index.css                 Styles globaux 
 ├── App.tsx                   Routing uniquement
-├── types.ts                  Interfaces TypeScript (Country, Participation, IndicatorData)
+├── types.ts                  Fichier de typage
 ├── data/
-│   └── olympics.json         Données mockées (réponse simulée du back-end)
+│   └── olympics.json         Fichier Data
 ├── hooks/
-│   └── useData.ts            Seul point d'accès aux données
+│   └── useData.ts            Point d'accès aux données
 ├── utils/
-│   └── stats.ts              Fonctions de calcul (totaux, nombre d'éditions)
+│   └── stats.ts              Fichier de calcule.
 ├── components/
-│   ├── Indicators.tsx        Liste de cartes « titre + chiffre »
+│   ├── Indicators.tsx        Liste de cartes 
 │   ├── Loading.tsx           Écran de chargement
 │   ├── MedalsPieChart.tsx    Graphique en camembert
 │   └── MedalsLineChart.tsx   Graphique en courbe
 └── pages/
-    ├── Home.tsx              Dashboard (route `/`)
-    └── CountryPage.tsx       Détail d'un pays (route `/country/:id`)
+    ├── Home.tsx              Dashboard 
+    └── CountryPage.tsx       La page détail
 
 
 ## 3. Routes
@@ -82,16 +81,9 @@ npm install
 
 npm run dev
 
-3. Ouvrir [http://localhost:5173](http://localhost:5173) dans le navigateur.
+3. Ouvrir [http://localhost:5173] dans le navigateur.
 
 Autres commandes :
 
 - `npm run build` : construit le projet pour la production.
-- `npm run lint` : vérifie la qualité du code.
-
-## 7. Préparer la future connexion à l'API
-
-Pour l'instant les données viennent d'un fichier JSON. Plus tard, elles viendront d'une vraie API.
-
-Comme toutes les pages passent par `useData`, il suffira de modifier ce seul fichier pour appeler l'API. Les pages et les composants resteront les mêmes.
-
+- `npm run lint` : vérifie la qualité du code. 

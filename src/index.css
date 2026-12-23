@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
 
+@theme {
+  --breakpoint-desktop: 75rem;
+}
+
 html {
   font-family: 'Inter Variable', sans-serif;
 }
