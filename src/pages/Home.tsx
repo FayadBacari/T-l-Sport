@@ -1,10 +1,8 @@
 import type { FC } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Indicators } from '../components/Indicators'
-import { Loading } from '../components/Loading'
-import { MedalsPieChart } from '../components/MedalsPieChart'
 import { useData } from '../hooks/useData'
+import { useNavigate } from 'react-router-dom'
 import { getTotalEditions, getTotalMedals } from '../utils/stats'
+import { Indicators, Loading, MedalsPieChart } from '../components'
 
 export const Home: FC = () => {
   const { data: countries, loading } = useData()

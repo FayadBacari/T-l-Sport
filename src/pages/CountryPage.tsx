@@ -1,10 +1,8 @@
 import type { FC } from 'react'
 import { useData } from '../hooks/useData'
 import { Link, useParams } from 'react-router-dom'
-import { Loading } from '../components/Loading'
-import { Indicators } from '../components/Indicators'
-import { MedalsLineChart } from '../components/MedalsLineChart'
 import { getTotalAthletes, getTotalMedals } from '../utils/stats'
+import { Loading, Indicators, MedalsLineChart, ErrorMessage } from '../components'
 
 export const CountryPage: FC = () => {
   const { id } = useParams()
@@ -16,17 +14,12 @@ export const CountryPage: FC = () => {
 
   const country = countries.find((c) => c.id === Number(id))
 
-  if (!country || country.participations.length === 0) {
-    return (
-      <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center justify-center gap-4 p-4 text-center">
-        <p role="alert" className="text-xl">
-          {country ? 'Aucune donnée disponible pour ce pays' : 'Pays introuvable'}
-        </p>
-        <Link to="/" className="text-blue-400 underline">
-          Retour au dashboard
-        </Link>
-      </div>
-    )
+  if (!country) {
+    return <ErrorMessage message="Pays introuvable" />
+  }
+
+  if (country.participations.length === 0) {
+    return <ErrorMessage message="Aucune donnée disponible pour ce pays" />
   }
 
   const indicators = [
