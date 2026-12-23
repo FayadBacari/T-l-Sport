@@ -19,6 +19,8 @@ src/
 ├── utils/
 │   └── stats.ts              Fichier de calcule.
 ├── components/
+│   ├── index.tsx             Regroupe les exports des composants
+│   ├── ErrorMessage.tsx      Message d'erreur avec retour au dashboard
 │   ├── Indicators.tsx        Liste de cartes 
 │   ├── Loading.tsx           Écran de chargement
 │   ├── MedalsPieChart.tsx    Graphique en camembert
@@ -34,6 +36,14 @@ src/
 |----------------|---------------|---------------------------------------------------------|
 | `/`            | `Home`        | Indicateurs globaux et camembert des médailles par pays |
 | `/country/:id` | `CountryPage` | Indicateurs du pays et courbe des médailles par édition |
+| `*`            | `ErrorMessage` | « Page introuvable » pour toute autre adresse          |
+
+La route `*` attrape toutes les adresses qui ne correspondent à aucune autre route.
+
+### Navigation
+
+- Sur `Home`, un clic sur une part du camembert ouvre la page du pays : `MedalsPieChart` envoie l'id et `Home` change de page avec `useNavigate`.
+- Sur `CountryPage`, le lien « ← Retour » ramène au dashboard.
 
 
 ## 4. Les composants et leurs rôles
@@ -55,12 +65,28 @@ Ils reçoivent des informations (les props) et ils les affichent. Ils ne vont ja
 - `MedalsPieChart` : affiche le camembert.
 - `MedalsLineChart` : affiche la courbe.
 - `Loading` : affiche l'écran de chargement.
+- `ErrorMessage` : affiche le message reçu en props (`message`) et un lien « Retour au dashboard ».
+
+Les pages importent les composants depuis `components/index.tsx` :
+
+import { Loading, ErrorMessage } from '../components'
+
+### La gestion des erreurs
+
+Toutes les erreurs utilisent le même composant `ErrorMessage`, seul le message change.
+
+| Cas                              | Où c'est géré | Message                                 |
+|----------------------------------|---------------|-----------------------------------------|
+| Adresse inconnue                 | `App.tsx`     | Page introuvable                        |
+| Id de pays qui n'existe pas      | `CountryPage` | Pays introuvable                        |
+| Pays sans aucune participation   | `CountryPage` | Aucune donnée disponible pour ce pays   |
 
 ## 5. Le hook `useData`
 
 Le hook est dans `hooks/useData.ts`. C'est lui qui s'occupe de récupérer les données.
 
 const { data, loading } = useData()
+
 
 - `data` : liste des pays (`Country[]`), vide tant que le chargement n'est pas terminé.
 - `loading` : `true` pendant le chargement, puis `false`.
@@ -76,6 +102,7 @@ Il faut avoir Node.js 22 (ou plus) installé.
 1. Installer les dépendances :
 
 npm install
+
 
 2. Lancer le serveur de développement :
 

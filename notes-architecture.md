@@ -28,6 +28,9 @@
 ### Le routing
 - Le code de routing doit être dans un fichier dédié.
 
+### La gestion des erreurs
+- Une adresse inconnue ou un pays introuvable doit afficher un message avec un retour au dashboard.
+
 
 
 ## Nouvelle structure projet envisagé.
@@ -42,11 +45,13 @@ src/
 ├── data/
 │   └── olympics.json              → les données
 ├── hooks/
-│   └── useOlympics.ts             → chargement des données
+│   └── useData.ts                 → chargement des données
 ├── utils/
 │   └── stats.ts                   → calcul des totaux
 ├── components/
-│   ├── Indicator.tsx              → la carte « titre + chiffre »
+│   ├── index.tsx                  → regroupe les exports des composants
+│   ├── ErrorMessage.tsx           → message d'erreur + retour au dashboard
+│   ├── Indicators.tsx             → les cartes « titre + chiffre »
 │   ├── Loading.tsx                → Écran de chargement
 │   ├── MedalsPieChart.tsx         → graphique de l'accueil
 │   └── MedalsLineChart.tsx        → graphique d'un pays
